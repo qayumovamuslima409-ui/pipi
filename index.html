@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHIRIN CAFE</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#">SHIRIN<span>CAFE.</span></a>
+
+  <nav>
+    <a href="#home">Bosh sahifa</a>
+    <a href="#menu">Menyu</a>
+    <a href="#about">Biz haqimizda</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="theme-btn" id="themeBtn">☀️</button>
+    <button class="cart-btn" id="openCart">
+      🛒 Savat <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">☕ SIZ UCHUN MAXSUS TA'M</span>
+    <h1>Har bir luqmada<br><span>baxtni his eting!</span></h1>
+    <p>Eng mazali taomlar, shirin desertlar va xushbo'y qahvalar sizni kutmoqda.</p>
+    <a href="#menu" class="main-btn">Menyuni ko'rish →</a>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000" alt="Qahva">
+    <div class="floating-card">⭐ 4.9 <small>Mijozlar bahosi</small></div>
+  </div>
+</section>
+
+<section class="features">
+  <div>🚚 <b>Tez yetkazish</b><small>Buyurtmangiz tez yetib boradi</small></div>
+  <div>🥗 <b>Yangi mahsulotlar</b><small>Har kuni yangi ta'm</small></div>
+  <div>❤️ <b>Mehr bilan</b><small>Siz uchun tayyorlanadi</small></div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-title">
+    <span class="tag">BIZNING TAOMLAR</span>
+    <h2>O'zingizga yoqqanini <span>tanlang</span></h2>
+    <p>Tanlang, savatga qo'shing va buyurtma bering!</p>
+  </div>
+
+  <div class="menu-tools">
+    <input id="searchInput" type="text" placeholder="🔍 Taom qidirish...">
+    <div class="filters">
+      <button class="filter active" data-category="all">Barchasi</button>
+      <button class="filter" data-category="food">🍔 Taomlar</button>
+      <button class="filter" data-category="dessert">🍰 Desertlar</button>
+      <button class="filter" data-category="drink">☕ Ichimliklar</button>
+    </div>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <span class="tag">SHIRIN CAFE</span>
+    <h2>Bizning maqsadimiz — <span>sizning mamnunligingiz!</span></h2>
+    <p>Biz mazali taomlar, sifatli mahsulotlar va yoqimli muhitni bir joyga jamladik. Har bir buyurtma mehr bilan tayyorlanadi.</p>
+  </div>
+  <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900" alt="Kafe ichki ko'rinishi">
+</section>
+
+<footer>
+  <h2>SHIRIN<span>CAFE.</span></h2>
+  <p>Har bir ta'mda o'zgacha lazzat ❤️</p>
+  <small>© 2026 SHIRIN CAFE</small>
+</footer>
+
+<!-- SAVAT -->
+<div class="overlay" id="cartOverlay">
+  <aside class="cart-panel">
+    <div class="panel-head">
+      <h2>🛒 Savatingiz</h2>
+      <button class="close-btn" id="closeCart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom">
+      <div class="total-line">
+        <b>Jami:</b>
+        <strong id="cartTotal">0 so'm</strong>
+      </div>
+      <button class="main-btn full-btn" id="checkoutBtn">Buyurtma berish →</button>
+    </div>
+  </aside>
+</div>
+
+<!-- BUYURTMA FORMASI -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <button class="close-btn modal-close" id="closeCheckout">✕</button>
+    <h2>Buyurtmani rasmiylashtirish</h2>
+    <p>Ma'lumotlaringizni kiriting.</p>
+
+    <form id="orderForm">
+      <label>Ismingiz</label>
+      <input type="text" id="customerName" placeholder="Ismingiz" required>
+
+      <label>Telefon raqamingiz</label>
+      <input type="tel" id="customerPhone" placeholder="+998..." required>
+
+      <label>Yetkazish manzili</label>
+      <textarea id="customerAddress" placeholder="Manzilingiz..." required></textarea>
+
+      <div class="total-line">
+        <b>Buyurtma summasi:</b>
+        <strong id="checkoutTotal">0 so'm</strong>
+      </div>
+
+      <button class="main-btn full-btn" type="submit">Buyurtmani tasdiqlash ✓</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
